@@ -49,3 +49,5 @@ docker run -p 7860:7860 ai-office-env
 pip install -r requirements.txt
 uvicorn api:app --host 0.0.0.0 --port 8000 --reload
 ```
+
+For local API exploration, open `http://localhost:8000/docs` (Docker: `http://localhost:7860/docs`). Call `POST /reset` before `/step` or `/state`; the API initializes its environment during reset. The environment is shared within the server process, so this interface is intended for sequential local evaluation rather than isolated concurrent sessions.
